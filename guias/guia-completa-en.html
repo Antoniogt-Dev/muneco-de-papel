@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Full script — Paper Doll</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="cabecera">
+  <p class="meta">Paper Doll · Activity script · graphic design and 2nd-year SMR</p>
+  <h1>Full script</h1>
+  <p class="meta">A room-based game in Godot 4.7. Design hands in the drawings. 2nd-year SMR animates the doll in Spine 4.3, integrates them and adds the score.</p>
+</div>
+
+<h2>How it is set up</h2>
+<p>The game is called Muñeco de Papel (Paper Doll). There are 5 levels of rooms, enemies, a heart that heals and a scrap you shoot. Move with WASD, shoot with the arrow keys, Esc opens pause and R restarts the level.</p>
+<p>The code is at <span class="ruta">https://github.com/Antoniogt-Dev/muneco-de-papel</span>. The Spine file, with the texture, is on the desktop: <span class="ruta">Player_10Diciembre\Player.spine</span> and <span class="ruta">player_NoBackground.png</span>.</p>
+<p>The game does not draw the doll by hand. The <span class="ruta">MunecoPapel</span> node reads the skeleton exported in <span class="ruta">arte/spine</span>. If the JSON brings animations named idle, walk, shoot or hurt, it plays them. The colour skins are in <span class="ruta">arte/skins</span>. Q and E change them.</p>
+<p>Today the skeleton has the bones root, Upper_Back, Neck, Head, Left_Arm, Right_Arm, Lower_Back, Hip, Right_Leg and Left_LEg. There are two animations: <span class="ruta">animation</span>, a test, and <span class="ruta">walk</span>, half done: it only rotates root and Left_LEg. The silhouette is already weighted. It does not need to be rebuilt.</p>
+<figure>
+  <img src="capturas/juego-menu.png" alt="Main menu in Godot">
+  <figcaption>Main menu, when you press F5. Play starts the game.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/juego-sala.png" alt="Starting room in Godot">
+  <figcaption>Starting room of level 1. The doll is already the Spine mesh. Everything else is still drawn with coloured shapes.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/juego-pausa.png" alt="Pause menu in Godot">
+  <figcaption>Pause with Esc: Resume, Options and Exit to Main Menu.</figcaption>
+</figure>
+
+<h2>Who does what</h2>
+<table>
+  <tr><th>Group</th><th>Who</th><th>Hand-in</th></tr>
+  <tr><td>Graphic design</td><td>About 10 people, one station each</td><td>PNGs with the names fixed in their guide</td></tr>
+  <tr><td>SMR, Spine block</td><td>Whoever finishes the animations</td><td>idle, walk, shoot and hurt exported to <span class="ruta">arte/spine</span></td></tr>
+  <tr><td>SMR, assets block</td><td>Whoever integrates the drawings</td><td>PNGs placed and visible in the game. If a file is missing, the code drawing stays</td></tr>
+  <tr><td>SMR, code block</td><td>Whoever programs</td><td>Score: 10 for a normal enemy, 50 for the boss. Kept between rooms and back to 0 with R</td></tr>
+</table>
+<p>The other two guides are the handout for each class. This one is for the teacher: the order of the sessions and the closing check. The Spine steps and the score code are also here, so the lesson does not depend on the other guide.</p>
+
+<h2>Session script</h2>
+
+<div class="sesion">
+  <h3>Session 1. See the game and split the work</h3>
+  <ol>
+    <li>Open the project in Godot and press F5. Play for a minute: move, shoot, take a hit, open a door.</li>
+    <li>Show the doll in Spine, in Setup, with the bone tree visible. They should see that the drawing and the skeleton already exist.</li>
+    <li>Design takes their guide and picks a station. SMR takes theirs. Both groups write down the folder where they will leave the hand-in.</li>
+  </ol>
+</div>
+
+<div class="sesion">
+  <h3>Session 2. Produce</h3>
+  <p>Design draws. Station 1 works on top of the silhouette and does not invent another pose. Everyone else measures the canvas their station asks for.</p>
+  <p>SMR, all of them, does the Spine practice in their guide: open the file, select a bone, look at the weights and open the walk animation. By the end of the session the animation block has idle and a finished walk. They do not export yet if the animation looks broken in Spine.</p>
+</div>
+
+<div class="sesion">
+  <h3>Session 3. Close the pieces</h3>
+  <p>Design checks the PNG at real size and hands it in with the exact name. SMR finishes shoot and hurt, exports to <span class="ruta">arte/spine</span> and checks the four animations inside a play session.</p>
+</div>
+
+<div class="sesion">
+  <h3>Session 4. Put it together</h3>
+  <p>SMR copies the PNGs into <span class="ruta">arte/skins</span>, <span class="ruta">arte/enemigos</span>, <span class="ruta">arte/objetos</span>, <span class="ruta">arte/sala</span> and <span class="ruta">arte/interfaz</span>. They replace the code drawing only where the file exists. In parallel, the code block adds the score.</p>
+  <p>Design, if they have already handed in, sits down to play and notes which drawing is hard to read in the game. They do not open the scripts.</p>
+</div>
+
+<div class="sesion">
+  <h3>Session 5. Play it together</h3>
+  <p>One game from start to finish on level 1. Use the closing list in this guide. Whatever fails is noted with the station or the block responsible. It is not rebuilt from scratch in the session.</p>
+</div>
+
+<h2>Design stations</h2>
+<table>
+  <tr><th>Station</th><th>Files</th><th>Size</th><th>Watch out</th></tr>
+  <tr><td>1. Skins</td><td>rosa, oliva, blanco, negro</td><td>766×1078</td><td>Same silhouette. Only the colour changes. White is off-white, not pure.</td></tr>
+  <tr><td>2. Enemy</td><td>enemigo_trozo.png</td><td>128×128</td><td>It will be seen at about 32 px. No health bar.</td></tr>
+  <tr><td>3. Boss</td><td>enemigo_jefe.png</td><td>192×192</td><td>Maroon, bigger than the normal one.</td></tr>
+  <tr><td>4. Heart</td><td>corazon.png</td><td>64×64</td><td>The pickup that heals.</td></tr>
+  <tr><td>5. Shot</td><td>recorte.png</td><td>64×32</td><td>Points right. The game rotates it.</td></tr>
+  <tr><td>6. Floors</td><td>suelo.png, suelo_jefe.png</td><td>64×64</td><td>No transparency. Edges that tile.</td></tr>
+  <tr><td>7. Wall and door</td><td>muro.png, puerta_cerrada.png</td><td>64×64 and 192×64</td><td>The door is horizontal.</td></tr>
+  <tr><td>8. Arrows</td><td>flecha_norte, sur, este, oeste</td><td>64×64</td><td>Transparent background.</td></tr>
+  <tr><td>9. HUD</td><td>vida_llena, vida_vacia, cartel</td><td>32×32 and 480×64</td><td>The banner has no text.</td></tr>
+  <tr><td>10. Menu</td><td>titulo.png, icono.png</td><td>640×160 and 128×128</td><td>Do not redraw the Play, Options and Exit buttons.</td></tr>
+</table>
+<p>Palette so the two groups do not argue about colour: table #6E4B32, floor #F0E2C4, final floor #E7CBB8, wall #4A3428, enemy #E07A3D, boss #9C3140, heart #E23B3B, text #F3E6CF.</p>
+<figure>
+  <img src="capturas/00-textura-personaje.png" alt="Doll texture">
+  <figcaption>Station 1 texture. Any skin has to match this pose.</figcaption>
+</figure>
+
+<h2>Spine, for running the SMR practice</h2>
+<p>Leave the projector on Spine with <span class="ruta">Player.spine</span>. The order the students follow is the order of the figures.</p>
+<figure>
+  <img src="capturas/01-setup-huesos.png" alt="Setup and the bone tree">
+  <figcaption>Figure 1. Setup. Tree with the mesh, the bones, Skin1, animation and walk.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/02-hueso-cabeza.png" alt="Head bone">
+  <figcaption>Figure 2. Head selected. Show the parent chain, and that Rotate in Setup changes the rest pose.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/04-malla-y-pesos.png" alt="Mesh and weights">
+  <figcaption>Figure 3. Mesh and Weights panel. Each bone has a colour. Influence 4.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/05-animacion-walk.png" alt="Walk animation">
+  <figcaption>Figure 4. Animate mode. walk only has keys on root and Left_LEg. That is the gap they have to fill, and then idle, shoot and hurt.</figcaption>
+</figure>
+<p>Animation names the game accepts: idle, walk, shoot, hurt. Bones that are not renamed, especially <span class="ruta">Left_LEg</span>. Export to <span class="ruta">arte/spine</span> with the settings JSON that is already in that folder:</p>
+<pre>Spine.com -i "C:\Users\anton\Desktop\Player_10Diciembre\Player.spine" -o "ruta\del\proyecto\arte\spine" -e "ruta\del\proyecto\arte\spine\export-json.json"</pre>
+<p><span class="ruta">skeleton.json</span>, <span class="ruta">Player.atlas</span> and <span class="ruta">Player.png</span> have to appear. Then stop the game and press Play.</p>
+
+<h2>The score</h2>
+<p>The enemy already emits the <span class="ruta">derrotado</span> signal. The room listens in <span class="ruta">_al_derrotar_enemigo</span>, but it does not know the type. The change is to pass the type when connecting the signal, in <span class="ruta">_spawnear_enemigos</span>:</p>
+<pre>enemigo.derrotado.connect(_al_derrotar_enemigo.bind(tipo))</pre>
+<p>In <span class="ruta">Mazmorra</span>, a <span class="ruta">puntos</span> variable. It is set to zero only when <span class="ruta">_regenerar</span> revives the player, which is R and a new game. Changing level does not touch it. The room adds 50 if the type is the boss and 10 otherwise, and the HUD writes the number under the level.</p>
+
+<h2>Closing list</h2>
+<ul>
+  <li>The game starts and you can walk, shoot and change room.</li>
+  <li>Standing, walking, shooting and getting hit use idle, walk, shoot and hurt.</li>
+  <li>Q and E show the new skins, the same size as the atlas.</li>
+  <li>The normal enemy and the boss, the heart, the shot, the floor, the wall and the door can be told apart.</li>
+  <li>If a hand-in PNG is removed, the game still opens with the old drawing.</li>
+  <li>Points go up, they stay when the room changes and they go back to zero with R.</li>
+  <li>The debugger shows no new script errors.</li>
+</ul>
+<p>The class guides are in the same folder as this script: <span class="ruta">Guia-diseno-grafico-EN.pdf</span> and <span class="ruta">Guia-2SMR-EN.pdf</span>. The Spanish versions are <span class="ruta">Guia-completa-Muneco-de-Papel.pdf</span>, <span class="ruta">Guia-diseno-grafico.pdf</span> and <span class="ruta">Guia-2SMR.pdf</span>.</p>
+</body>
+</html>

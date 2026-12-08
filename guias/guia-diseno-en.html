@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Graphic design guide — Paper Doll</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="cabecera">
+  <p class="meta">Paper Doll · Graphic design team · about 10 people</p>
+  <h1>Graphic design guide</h1>
+  <p class="meta">Assets for the Godot game. The 2nd-year SMR team will integrate them and animate the character in Spine.</p>
+</div>
+
+<h2>What you are going to do</h2>
+<p>The game is already playable. Rooms, enemies, the heart and the shot are still drawn as flat coloured shapes. Your job is to replace that look with paper-cutout drawings, and to leave several skins of the doll so the colour can be swapped.</p>
+<p>You do not write code and you do not open Spine. You hand in PNGs. The other team places them in the game.</p>
+
+<h2>What the game looks like now</h2>
+<p>Godot already opens this game. The coloured shapes are temporary: the floor, walls, doors, enemy, hearts and the menu title are what you are going to replace.</p>
+<figure>
+  <img src="capturas/juego-sala.png" alt="Starting room of the game in Godot">
+  <figcaption>Starting room, level 1. Paper floor, dark walls, closed red doors, the doll, an orange enemy and the health hearts.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/juego-menu.png" alt="Main menu of the game">
+  <figcaption>Main menu. Station 10 replaces the title and the window icon. The Play, Options and Exit buttons stay as they are.</figcaption>
+</figure>
+
+<div class="aviso">
+  <strong>Hand-in.</strong> One folder per station: <span class="ruta">puesto-01</span>, <span class="ruta">puesto-02</span>, and so on up to 10. Inside, only the PNGs with the required names and, if you need it, a one-line txt with a question. Transparent background on everything that is not a tile or a menu background.
+</div>
+
+<h2>The character that already exists</h2>
+<p>The doll texture is a stick figure, with no background, arms out and legs in an A. That silhouette is already bound to the bones. If you change the pose, the bones no longer match the drawing.</p>
+<figure>
+  <img src="capturas/00-textura-personaje.png" alt="Doll texture with no background">
+  <figcaption>Current texture: player_NoBackground.png, 2790×1536 pixels, transparent background.</figcaption>
+</figure>
+
+<h2>Rules for everyone</h2>
+<ul>
+  <li>PNG format.</li>
+  <li>Lowercase names, no spaces and no accents. Use the exact name for your station.</li>
+  <li>The drawing has to read when it is small: on screen the doll is about 100 pixels tall and a normal enemy about 32.</li>
+  <li>Style: paper cutout. Clear edges, few details, no realistic shadows and no soft gradients.</li>
+  <li>Do not write words inside the drawing, except the menu-title station.</li>
+</ul>
+
+<h3>Game colours</h3>
+<table>
+  <tr><th>Use</th><th>Colour</th><th>Hex</th></tr>
+  <tr><td>Table behind the room</td><td>Wood</td><td>#6E4B32</td></tr>
+  <tr><td>Room floor</td><td>Paper</td><td>#F0E2C4</td></tr>
+  <tr><td>Final-room floor</td><td>Pinker paper</td><td>#E7CBB8</td></tr>
+  <tr><td>Walls</td><td>Dark ink</td><td>#4A3428</td></tr>
+  <tr><td>Normal enemy</td><td>Paper orange</td><td>#E07A3D</td></tr>
+  <tr><td>Boss</td><td>Maroon</td><td>#9C3140</td></tr>
+  <tr><td>Heart and damage</td><td>Red</td><td>#E23B3B</td></tr>
+  <tr><td>Text</td><td>Cream</td><td>#F3E6CF</td></tr>
+</table>
+
+<h2>The 10 stations</h2>
+
+<div class="puesto">
+  <h3>Station 1. Doll skins</h3>
+  <p>Four recolours of the same silhouette. Do not change the pose or the size. Start from the atlas copy the teacher gives you: the figure is already cropped, 766×1078 pixels. Only the colour of the opaque pixels changes. Transparent stays transparent.</p>
+  <p>Names: <span class="ruta">rosa.png</span>, <span class="ruta">oliva.png</span>, <span class="ruta">blanco.png</span>, <span class="ruta">negro.png</span>.</p>
+  <p>White cannot be pure #FFFFFF: it disappears on the paper floor. Use an off-white, for example #E7E2D6. Black should be a very dark grey, #2A2420, not a block that covers the edge.</p>
+</div>
+
+<div class="puesto">
+  <h3>Station 2. Normal enemy</h3>
+  <p>An orange scrap of paper that chases the player. It is seen at about 32 pixels, so draw it at 128×128 and leave a transparent margin around it.</p>
+  <p>Name: <span class="ruta">enemigo_trozo.png</span>. One body only, no health bar: the game draws that.</p>
+</div>
+
+<div class="puesto">
+  <h3>Station 3. Boss</h3>
+  <p>The enemy in the final room. Bigger and darker, maroon. Canvas 192×192, the figure filling most of it, with a transparent margin.</p>
+  <p>Name: <span class="ruta">enemigo_jefe.png</span>. It has to be distinct from the normal enemy from a metre away from the screen.</p>
+</div>
+
+<div class="puesto">
+  <h3>Station 4. Paper heart</h3>
+  <p>The pickup that heals. Canvas 64×64, a red paper heart, with a fold or a light edge so it reads as paper.</p>
+  <p>Name: <span class="ruta">corazon.png</span>.</p>
+</div>
+
+<div class="puesto">
+  <h3>Station 5. Shot scrap</h3>
+  <p>The projectile. A small, light scrap with a red edge. Canvas 64×32, landscape, pointing right: the game rotates it.</p>
+  <p>Name: <span class="ruta">recorte.png</span>.</p>
+</div>
+
+<div class="puesto">
+  <h3>Station 6. Floors</h3>
+  <p>Two tiles that repeat. Here the background is not transparent: the tile has to fill the square.</p>
+  <p><span class="ruta">suelo.png</span> and <span class="ruta">suelo_jefe.png</span>, both 64×64. The edges of the tile have to meet the opposite side, because it is tiled. The final room is told apart by the tone, not by a large drawing that gets cut on every cell.</p>
+</div>
+
+<div class="puesto">
+  <h3>Station 7. Wall and closed door</h3>
+  <p><span class="ruta">muro.png</span>, 64×64, a dark paper or cardboard block. It repeats, so the edges also meet.</p>
+  <p><span class="ruta">puerta_cerrada.png</span>, 192×64. This is the red block that covers the exit. Horizontal. The game rotates it on the side doors.</p>
+</div>
+
+<div class="puesto">
+  <h3>Station 8. Open door</h3>
+  <p>Four green paper arrows, one per direction, on a transparent background. Each one on a 64×64 canvas.</p>
+  <p>Names: <span class="ruta">flecha_norte.png</span>, <span class="ruta">flecha_sur.png</span>, <span class="ruta">flecha_este.png</span>, <span class="ruta">flecha_oeste.png</span>.</p>
+</div>
+
+<div class="puesto">
+  <h3>Station 9. HUD</h3>
+  <p>Two hearts for the life in the corner, 32×32 canvas each.</p>
+  <p><span class="ruta">vida_llena.png</span> and <span class="ruta">vida_vacia.png</span>. The empty one is only the outline, so it is clear that a heart is missing.</p>
+  <p>Also a horizontal paper banner for messages: <span class="ruta">cartel.png</span>, 480×64, with no text. The game writes on top of it.</p>
+</div>
+
+<div class="puesto">
+  <h3>Station 10. Menu and icon</h3>
+  <p><span class="ruta">titulo.png</span>, 640×160, the words “Muñeco de papel” as a cutout, transparent background.</p>
+  <p><span class="ruta">icono.png</span>, 128×128, the doll from the front, readable as the window icon. Transparent background, or the colour of the table.</p>
+  <p>Do not redraw the Play, Options and Exit buttons: the game already has them and the other team will not change their labels.</p>
+</div>
+
+<h2>Before you hand it in</h2>
+<ul>
+  <li>The PNG opens in the photo viewer and the checkerboard shows where we asked for transparency.</li>
+  <li>The file name is exactly the one in this guide.</li>
+  <li>The station 1 silhouette matches the original if you lay it on top at 50% opacity.</li>
+  <li>At real size (32, 64 or 100 pixels) it is clear what it is.</li>
+</ul>
+</body>
+</html>

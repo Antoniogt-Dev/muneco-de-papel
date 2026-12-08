@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía de diseño gráfico — Muñeco de Papel</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="cabecera">
+  <p class="meta">Muñeco de Papel · Equipo de diseño gráfico · unas 10 personas</p>
+  <h1>Guía de diseño gráfico</h1>
+  <p class="meta">Assets para el videojuego en Godot. El equipo de 2.º de SMR los integrará y animará el personaje en Spine.</p>
+</div>
+
+<h2>Qué vais a hacer</h2>
+<p>El juego ya se puede jugar. Las salas, los enemigos, el corazón y el disparo se dibujan todavía con formas de color. Vuestro trabajo es sustituir ese aspecto por dibujos de papel recortado, y dejar varias skins del muñeco para poder cambiarlas.</p>
+<p>No programáis y no abrís Spine. Entregáis PNG. El otro equipo los coloca en el juego.</p>
+
+<h2>Así se ve el juego ahora</h2>
+<p>Godot ya abre esta partida. Las formas de color son provisionales: suelo, muros, puertas, enemigo, corazones y título del menú son lo que vais a sustituir.</p>
+<figure>
+  <img src="capturas/juego-sala.png" alt="Sala inicial del juego en Godot">
+  <figcaption>Sala de inicio, nivel 1. Suelo de papel, muros oscuros, puertas rojas cerradas, el muñeco, un enemigo naranja y los corazones de vida.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/juego-menu.png" alt="Menú principal del juego">
+  <figcaption>Menú principal. El puesto 10 cambia el título y el icono de la ventana. Los botones Play, Options y Exit se quedan como están.</figcaption>
+</figure>
+
+<div class="aviso">
+  <strong>Entrega.</strong> Una carpeta por puesto: <span class="ruta">puesto-01</span>, <span class="ruta">puesto-02</span>, y así hasta el 10. Dentro, solo los PNG con el nombre pedido y, si hace falta, un txt de una línea con una duda. Fondo transparente en todo lo que no sea baldosa o fondo de menú.
+</div>
+
+<h2>El personaje que ya existe</h2>
+<p>La textura del muñeco es un muñeco de palo, sin fondo, con los brazos abiertos y las piernas en A. Esa silueta ya está enganchada a los huesos. Si cambiáis la pose, los huesos dejan de coincidir con el dibujo.</p>
+<figure>
+  <img src="capturas/00-textura-personaje.png" alt="Textura del muñeco sin fondo">
+  <figcaption>Textura actual: player_NoBackground.png, 2790×1536 píxeles, fondo transparente.</figcaption>
+</figure>
+
+<h2>Reglas para todos</h2>
+<ul>
+  <li>Formato PNG.</li>
+  <li>Nombres en minúsculas, sin espacios ni tildes. Usad el nombre exacto de vuestro puesto.</li>
+  <li>El dibujo debe leerse pequeño: en pantalla el muñeco mide unos 100 píxeles de alto y un enemigo normal unos 32.</li>
+  <li>Estilo: recorte de papel. Bordes claros, pocos detalles, sin sombras realistas ni degradados suaves.</li>
+  <li>No escribáis palabras dentro del dibujo, salvo el puesto del título del menú.</li>
+</ul>
+
+<h3>Colores del juego</h3>
+<table>
+  <tr><th>Uso</th><th>Color</th><th>Hex</th></tr>
+  <tr><td>Mesa de fondo</td><td>Madera</td><td>#6E4B32</td></tr>
+  <tr><td>Suelo de sala</td><td>Papel</td><td>#F0E2C4</td></tr>
+  <tr><td>Suelo de la sala final</td><td>Papel más rosa</td><td>#E7CBB8</td></tr>
+  <tr><td>Muros</td><td>Tinta oscura</td><td>#4A3428</td></tr>
+  <tr><td>Enemigo normal</td><td>Naranja papel</td><td>#E07A3D</td></tr>
+  <tr><td>Jefe</td><td>Granate</td><td>#9C3140</td></tr>
+  <tr><td>Corazón y daño</td><td>Rojo</td><td>#E23B3B</td></tr>
+  <tr><td>Texto</td><td>Crema</td><td>#F3E6CF</td></tr>
+</table>
+
+<h2>Los 10 puestos</h2>
+
+<div class="puesto">
+  <h3>Puesto 1. Skins del muñeco</h3>
+  <p>Cuatro recolores de la misma silueta. No cambiéis la pose ni el tamaño. Partid de la copia del atlas que os dé el profesorado: es la figura ya recortada, 766×1078 píxeles. Solo cambia el color de los píxeles opacos. El transparente se queda transparente.</p>
+  <p>Nombres: <span class="ruta">rosa.png</span>, <span class="ruta">oliva.png</span>, <span class="ruta">blanco.png</span>, <span class="ruta">negro.png</span>.</p>
+  <p>El blanco no puede ser #FFFFFF puro: sobre el suelo de papel desaparece. Usad un blanco roto, por ejemplo #E7E2D6. El negro, un gris muy oscuro #2A2420, no un bloque que tape el borde.</p>
+</div>
+
+<div class="puesto">
+  <h3>Puesto 2. Enemigo normal</h3>
+  <p>Un trozo de papel naranja que persigue al jugador. Se ve a unos 32 píxeles, así que dibujadlo a 128×128 y dejad margen transparente alrededor.</p>
+  <p>Nombre: <span class="ruta">enemigo_trozo.png</span>. Un solo cuerpo, sin barra de vida: esa la dibuja el juego.</p>
+</div>
+
+<div class="puesto">
+  <h3>Puesto 3. Enemigo jefe</h3>
+  <p>El de la sala final. Más grande y más oscuro, granate. Lienzo 192×192, la figura ocupando casi todo, con margen transparente.</p>
+  <p>Nombre: <span class="ruta">enemigo_jefe.png</span>. Tiene que distinguirse del enemigo normal a un metro de la pantalla.</p>
+</div>
+
+<div class="puesto">
+  <h3>Puesto 4. Corazón de papel</h3>
+  <p>El objeto que cura. Lienzo 64×64, corazón de papel rojo, un pliegue o un borde claro para que se note que es papel.</p>
+  <p>Nombre: <span class="ruta">corazon.png</span>.</p>
+</div>
+
+<div class="puesto">
+  <h3>Puesto 5. Recorte que se dispara</h3>
+  <p>El proyectil. Un retal pequeño, claro, con un filo rojo. Lienzo 64×32, apaisado, apuntando a la derecha: el juego lo gira.</p>
+  <p>Nombre: <span class="ruta">recorte.png</span>.</p>
+</div>
+
+<div class="puesto">
+  <h3>Puesto 6. Suelos</h3>
+  <p>Dos baldosas que se repiten. Aquí el fondo no es transparente: la baldosa tiene que llenar el cuadrado.</p>
+  <p><span class="ruta">suelo.png</span> y <span class="ruta">suelo_jefe.png</span>, las dos de 64×64. Los bordes de la baldosa tienen que casar con el lado contrario, porque se coloca en mosaico. La de la sala final se distingue por el tono, no por un dibujo enorme que se corte en cada casilla.</p>
+</div>
+
+<div class="puesto">
+  <h3>Puesto 7. Muro y puerta cerrada</h3>
+  <p><span class="ruta">muro.png</span>, 64×64, bloque de papel oscuro o cartón. Se repite, así que los bordes también casan.</p>
+  <p><span class="ruta">puerta_cerrada.png</span>, 192×64. Es el bloque rojo que tapa la salida. Horizontal. El juego lo gira en las puertas de los lados.</p>
+</div>
+
+<div class="puesto">
+  <h3>Puesto 8. Puerta abierta</h3>
+  <p>Cuatro flechas de papel verde, una por dirección, sobre fondo transparente. Cada una en un lienzo de 64×64.</p>
+  <p>Nombres: <span class="ruta">flecha_norte.png</span>, <span class="ruta">flecha_sur.png</span>, <span class="ruta">flecha_este.png</span>, <span class="ruta">flecha_oeste.png</span>.</p>
+</div>
+
+<div class="puesto">
+  <h3>Puesto 9. Marcador</h3>
+  <p>Dos corazones para la vida de la esquina, lienzo 32×32 cada uno.</p>
+  <p><span class="ruta">vida_llena.png</span> y <span class="ruta">vida_vacia.png</span>. La vacía es solo el contorno, para que se entienda que falta vida.</p>
+  <p>Además, un cartel horizontal de papel para los avisos: <span class="ruta">cartel.png</span>, 480×64, sin texto. El juego escribe encima.</p>
+</div>
+
+<div class="puesto">
+  <h3>Puesto 10. Menú e icono</h3>
+  <p><span class="ruta">titulo.png</span>, 640×160, el texto «Muñeco de papel» como recorte, fondo transparente.</p>
+  <p><span class="ruta">icono.png</span>, 128×128, el muñeco de frente, que se entienda en el icono de la ventana. Fondo transparente o del color de la mesa.</p>
+  <p>No redibujéis los botones Play, Options y Exit: el juego ya los tiene y el otro equipo no va a cambiarles el texto.</p>
+</div>
+
+<h2>Antes de entregar</h2>
+<ul>
+  <li>El PNG abre en el visor de fotos y el fondo de ajedrez se ve donde pedimos transparencia.</li>
+  <li>El nombre del archivo es exactamente el de esta guía.</li>
+  <li>La silueta del puesto 1 coincide con la original si la ponéis encima al 50 % de opacidad.</li>
+  <li>A tamaño real (32, 64 o 100 píxeles) se entiende qué es.</li>
+</ul>
+</body>
+</html>

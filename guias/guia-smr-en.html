@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2nd-year SMR guide — Paper Doll</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="cabecera">
+  <p class="meta">Paper Doll · 2nd-year SMR · Godot 4.7 and Spine 4.3</p>
+  <h1>2nd-year SMR guide</h1>
+  <p class="meta">Animate the character, integrate the graphic-design drawings and program the score.</p>
+</div>
+
+<h2>What you are going to do</h2>
+<p>The game already runs: rooms, doors, enemies, hearts and shooting. The doll is a Spine mesh. You split into three blocks. The whole group does the Spine part first, even if only one team finishes the animations afterwards.</p>
+<ol>
+  <li><strong>Animate</strong> in Spine: idle, walk, shoot and hurt, with those names.</li>
+  <li><strong>Integrate</strong> the design team’s PNGs into the game folders.</li>
+  <li><strong>Program</strong> the score for defeating enemies and show it on the HUD.</li>
+</ol>
+<p>The project is at <span class="ruta">https://github.com/Antoniogt-Dev/muneco-de-papel</span>. Open it with Godot 4.7 by importing <span class="ruta">project.godot</span>. The main scene is <span class="ruta">res://escenas/juego.tscn</span>.</p>
+<div class="aviso">
+  The Spine file is not stored inside Godot. It is on the desktop: <span class="ruta">Player_10Diciembre\Player.spine</span>, next to the texture <span class="ruta">player_NoBackground.png</span>.
+</div>
+
+<h2>What it looks like in Godot now</h2>
+<p>F5 opens the menu. Play enters the starting room. Esc pauses the game. These three screens are the reference for what still has to work after you integrate the drawings. The tutorial lines on the floor are in Spanish.</p>
+<figure>
+  <img src="capturas/juego-menu.png" alt="Main menu in Godot">
+  <figcaption>Figure A. Main menu. titulo.png can replace the title. The Play, Options and Exit buttons are not redrawn.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/juego-sala.png" alt="Starting room in Godot">
+  <figcaption>Figure B. Level 1, starting room. The doll already comes from Spine. The enemy, floor, walls, doors and hearts are still code-drawn shapes.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/juego-pausa.png" alt="Pause menu in Godot">
+  <figcaption>Figure C. Pause, with Esc. The buttons are Resume, Options and Exit to Main Menu.</figcaption>
+</figure>
+
+<h2>1. Open the character in Spine</h2>
+<p>Open <span class="ruta">Player.spine</span> with Spine 4.3. The top left says SETUP: that is the rest pose, not an animation. The skeleton is in the tree on the right.</p>
+<figure>
+  <img src="capturas/01-setup-huesos.png" alt="Spine Setup view with the doll and the bone tree">
+  <figcaption>Figure 1. Setup. The doll, the weights panel and the tree with bones, mesh, Skin1 and the animations animation and walk.</figcaption>
+</figure>
+<p>The image used by the mesh is <span class="ruta">player_NoBackground.png</span>, 2790×1536, with no background. If you were building the project from scratch, the order would be this:</p>
+<ol>
+  <li>New Spine project, and save the <span class="ruta">.spine</span> in the same folder as the PNG.</li>
+  <li>Drag <span class="ruta">player_NoBackground.png</span> into the view. Spine creates the image under the Images node in the tree.</li>
+  <li>Create a slot parented to <span class="ruta">root</span> and, inside it, a mesh attachment that uses that image. In this file the slot and the mesh are both named <span class="ruta">player_NoBackground</span>.</li>
+  <li>With the mesh selected, Mesh has to be checked in its properties. Edit Mesh is the button for moving vertices.</li>
+</ol>
+<figure>
+  <img src="capturas/00-textura-personaje.png" alt="Character texture on a light background">
+  <figcaption>Figure 2. The texture, with no background. The arms stick out to the sides and the legs form an A. Do not change that pose in the drawing: the weights were made for it.</figcaption>
+</figure>
+
+<h2>2. The bones</h2>
+<p>A new bone is created with the Create button, bottom left. The first click sets the parent and the drag sets the tip. A bone always hangs from another bone. If the parent is wrong, change the Parent field in the bone panel.</p>
+<p>This skeleton already has 10 bones. Do not rename them: the game and the weights use these names. The left leg is written <span class="ruta">Left_LEg</span>, with a capital E. If you correct it, you also have to correct it in <span class="ruta">scripts/muneco_papel.gd</span>.</p>
+<table>
+  <tr><th>Bone</th><th>Parent</th><th>What it moves</th></tr>
+  <tr><td>root</td><td>nobody</td><td>The whole body</td></tr>
+  <tr><td>Upper_Back</td><td>root</td><td>Torso</td></tr>
+  <tr><td>Lower_Back</td><td>Upper_Back</td><td>Waist</td></tr>
+  <tr><td>Hip</td><td>Lower_Back</td><td>Hip</td></tr>
+  <tr><td>Right_Leg</td><td>Hip</td><td>Right leg</td></tr>
+  <tr><td>Left_LEg</td><td>Hip</td><td>Left leg</td></tr>
+  <tr><td>Neck</td><td>Upper_Back</td><td>Neck</td></tr>
+  <tr><td>Head</td><td>Neck</td><td>Head</td></tr>
+  <tr><td>Left_Arm</td><td>Neck</td><td>Left arm</td></tr>
+  <tr><td>Right_Arm</td><td>Neck</td><td>Right arm</td></tr>
+</table>
+<figure>
+  <img src="capturas/02-hueso-cabeza.png" alt="Head bone selected">
+  <figcaption>Figure 3. Head bone selected. The chain root, Upper_Back, Neck, Head is at the bottom, with rotation, translation and length.</figcaption>
+</figure>
+<p>To check a bone: click its name in the tree. The axis appears in the view. Rotate and Translate, bottom left, move it. In Setup that movement changes the rest pose. In Animate mode, the same gesture creates an animation key.</p>
+
+<h2>3. The mesh and the weights</h2>
+<p>The figure is not separate pieces. It is one mesh: the vertices of the drawing follow the bones according to a weight. If the head’s weight is on the Head bone, rotating Head moves the head and the torso stays put.</p>
+<ol>
+  <li>In the tree, select the <span class="ruta">player_NoBackground</span> mesh (the node with the image icon, under the slot).</li>
+  <li>Open the Weights view. Top right, Views, Weights. Alt+W also works.</li>
+  <li>The Bones list shows each bone with a colour. Influence 4 means each vertex can obey up to four bones.</li>
+  <li>Direct mode paints the weight by hand. Auto spreads the weight by distance to the bones. Smooth avoids jumps. Weld joins vertices that should move together.</li>
+</ol>
+<figure>
+  <img src="capturas/04-malla-y-pesos.png" alt="Mesh with vertices and the weights list">
+  <figcaption>Figure 4. Mesh selected. The blue points are the vertices. On the right, each bone has a colour in the Weights panel.</figcaption>
+</figure>
+<p>Try it before you animate: in Setup, rotate Head a little and check that the head deforms. Undo with Ctrl+Z. If the whole torso stretches, those vertices are not weighted to Head.</p>
+
+<h2>4. Animate</h2>
+<p>The switch at the top left changes from SETUP to ANIMATE. In Animate, the Dopesheet appears at the bottom. With Auto Key on, every bone move stores a key on the frame where the time cursor is.</p>
+<figure>
+  <img src="capturas/05-animacion-walk.png" alt="Dopesheet of the walk animation">
+  <figcaption>Figure 5. Animate mode, walk animation. There are rotation keys on root and on Left_LEg. The rest of the legs and the arms are still missing.</figcaption>
+</figure>
+<p>The project runs at 30 frames per second. To create a key by hand: move the time, move the bone and press the key, or leave Auto Key on. To delete a key, select it on the sheet and delete it.</p>
+<p>The game only recognises these four names. If the animation is called something else, it does not play.</p>
+<table>
+  <tr><th>Name</th><th>When the game asks for it</th><th>What it should look like</th></tr>
+  <tr><td>idle</td><td>The character is standing still</td><td>A short loop. A slight sway of the arms or the head. It has to return to the first frame.</td></tr>
+  <tr><td>walk</td><td>While walking with WASD</td><td>Alternating legs and opposite arms. Right now there are only keys on root and Left_LEg: you have to finish it.</td></tr>
+  <tr><td>shoot</td><td>When shooting with the arrow keys</td><td>A short arm gesture. It does not replace walking: only key the arm that throws.</td></tr>
+  <tr><td>hurt</td><td>When taking a hit</td><td>A brief flinch. Also short.</td></tr>
+</table>
+<p>Loop idle and walk. shoot and hurt do not need to loop: the game cuts them when they end. The animation named <span class="ruta">animation</span> is an old test. Do not delete it, but do not hand it in as the finished work. If the game cannot find idle, it uses that test as the idle pose.</p>
+
+<h2>5. Export into the game</h2>
+<p>Godot does not open the <span class="ruta">.spine</span>. You have to export JSON and the atlas into the project’s <span class="ruta">arte/spine</span> folder. The settings are already in <span class="ruta">arte/spine/export-json.json</span>. From a console:</p>
+<pre>Spine.com -i "C:\Users\anton\Desktop\Player_10Diciembre\Player.spine" -o "ruta\del\proyecto\arte\spine" -e "ruta\del\proyecto\arte\spine\export-json.json"</pre>
+<p>You should get <span class="ruta">skeleton.json</span>, <span class="ruta">Player.atlas</span> and <span class="ruta">Player.png</span>. Stop the game and press Play. If the transparent edge looks black, on the import of <span class="ruta">Player.png</span> leave compression lossless, mipmaps off and fix alpha border on.</p>
+<p>Check it in a play session: standing, walking, shooting and taking a hit. If walk is not visible, the export did not bring an animation with that name, or the keys do not move the bones.</p>
+
+<h2>6. Integrate the drawings</h2>
+<p>Design hands in PNGs. You copy them and, where the game draws a shape, you put the sprite. Do not rename the <span class="ruta">MunecoPapel</span> node.</p>
+<table>
+  <tr><th>PNG</th><th>Where it goes</th><th>What it replaces</th></tr>
+  <tr><td>The skins, 766×1078</td><td><span class="ruta">arte/skins/</span></td><td>No code. The game reads the folder. Q and E change the skin. <span class="ruta">activa.txt</span> stores the chosen one.</td></tr>
+  <tr><td>enemigo_trozo.png and enemigo_jefe.png</td><td><span class="ruta">arte/enemigos/</span></td><td>The drawing in <span class="ruta">scripts/enemigo.gd</span>. The health bar stays.</td></tr>
+  <tr><td>corazon.png</td><td><span class="ruta">arte/objetos/</span></td><td>The polygon in <span class="ruta">scripts/corazon_papel.gd</span>.</td></tr>
+  <tr><td>recorte.png</td><td><span class="ruta">arte/objetos/</span></td><td>The drawing in <span class="ruta">scripts/proyectil.gd</span>.</td></tr>
+  <tr><td>floor, wall, door, arrows</td><td><span class="ruta">arte/sala/</span></td><td>The rectangles in <span class="ruta">scripts/sala.gd</span>, function <span class="ruta">_draw</span>.</td></tr>
+  <tr><td>vida_llena, vida_vacia, cartel</td><td><span class="ruta">arte/interfaz/</span></td><td>The hearts and the notice in <span class="ruta">scripts/hud.gd</span>.</td></tr>
+  <tr><td>titulo.png and icono.png</td><td><span class="ruta">arte/interfaz/</span></td><td>The menu title in <span class="ruta">scripts/menus.gd</span>. The icon is assigned in the project settings.</td></tr>
+</table>
+<p>For a sprite inside a node that used to draw itself, the pattern is this. The example is the enemy: it is created when it enters the tree and the texture is chosen from <span class="ruta">tipo_enemigo</span>.</p>
+<pre>var ruta := "res://arte/enemigos/enemigo_trozo.png"
+if tipo_enemigo == "jefe":
+    ruta = "res://arte/enemigos/enemigo_jefe.png"
+var sprite := Sprite2D.new()
+sprite.texture = load(ruta)
+sprite.scale = Vector2(radio * 2.0, radio * 2.0) / Vector2(sprite.texture.get_width(), sprite.texture.get_height())
+add_child(sprite)</pre>
+<p>The normal enemy radius is 16 and the boss radius is 28, so the sprite occupies the same space as the old shape. In <span class="ruta">_draw</span>, remove the body and keep the health bar. If the PNG is missing, do not break the game: check <span class="ruta">ResourceLoader.exists(ruta)</span> and, if it is missing, keep the code drawing.</p>
+<p>The 64×64 tiles match <span class="ruta">Sala.TILE</span>. A closed door is three cells: 192×64.</p>
+
+<h2>7. Program the score</h2>
+<p>Defeating an enemy adds points and they show on the HUD. 10 points for a normal enemy, 50 for the boss. The score is not cleared when you change room or when you go up a level. It is cleared when you press R or start another game.</p>
+<ol>
+  <li>In <span class="ruta">scripts/mazmorra.gd</span>, add <span class="ruta">var puntos := 0</span>. In <span class="ruta">_regenerar</span>, if the argument <span class="ruta">revivir_jugador</span> is true, set <span class="ruta">puntos = 0</span>. That path is R and a new game. When the level changes, <span class="ruta">revivir_jugador</span> arrives as false and the points stay.</li>
+  <li>In <span class="ruta">scripts/sala.gd</span>, the line that connects the signal is currently <span class="ruta">enemigo.derrotado.connect(_al_derrotar_enemigo)</span>. Change it so it passes the type:</li>
+</ol>
+<pre>enemigo.derrotado.connect(_al_derrotar_enemigo.bind(tipo))</pre>
+<ol start="3">
+  <li>The function then receives the type. Add the points before opening the doors:</li>
+</ol>
+<pre>func _al_derrotar_enemigo(tipo: String) -> void:
+    var mazmorra := get_parent() as Mazmorra
+    if mazmorra:
+        mazmorra.puntos += 50 if tipo == "jefe" else 10
+    enemigos_vivos -= 1
+    if enemigos_vivos &lt;= 0 and not despejada:
+        _abrir_puertas()
+        sala_despejada.emit()</pre>
+<ol start="4">
+  <li>In <span class="ruta">scripts/hud.gd</span>, in <span class="ruta">_dibujar_titulo</span>, under the level, draw <span class="ruta">"Puntos %d" % mazmorra.puntos</span>.</li>
+</ol>
+<p>Test it: kill an enemy and the score has to go up by 10. The boss, by 50. Change room and the number stays. R sets it back to zero.</p>
+
+<h2>How to check the hand-in</h2>
+<ul>
+  <li>F5, Play. The still doll uses idle. Walking uses walk. Shooting uses shoot. Taking damage uses hurt.</li>
+  <li>Q and E change the skin, including the new design skins if the PNG is 766×1078.</li>
+  <li>Enemy, boss, heart, shot, floor, wall and doors show the PNGs. If a file is missing, the old drawing is still visible.</li>
+  <li>Points go up, they are kept between rooms and they reset with R.</li>
+  <li>The Godot console shows no new script errors.</li>
+</ul>
+</body>
+</html>

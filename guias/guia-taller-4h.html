@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Taller de 4 horas — Muñeco de Papel</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="cabecera">
+  <p class="meta">Muñeco de Papel · Taller único · diseño gráfico y 2.º de SMR</p>
+  <h1>Taller de 4 horas</h1>
+  <p class="meta">Horario, puestos y entregas para dejar el juego jugable al acabar la tarde. Los pasos de dibujo están en la guía de diseño. Los de Spine, la integración y la puntuación están en la guía de 2.º de SMR.</p>
+</div>
+
+<h2>Qué tiene que quedar a las 4 horas</h2>
+<ul>
+  <li>El muñeco quieto, caminando, disparando y al recibir un golpe, con las animaciones idle, walk, shoot y hurt.</li>
+  <li>En la partida se distinguen el enemigo, el jefe, el corazón y el disparo. Si un PNG no ha llegado, se sigue viendo el dibujo de código.</li>
+  <li>Al menos dos skins nuevas, rosa y oliva, cambiables con Q y E.</li>
+  <li>La puntuación: 10 el enemigo normal, 50 el jefe. Se conserva entre salas y vuelve a 0 con R.</li>
+</ul>
+<p>Suelo, muro, puertas, flechas, marcador, título e icono entran si el PNG está bien de nombre y de tamaño antes de las 3:10. No se retrasa el cierre por ellos.</p>
+
+<h2>Antes de abrir el aula</h2>
+<ul>
+  <li>Godot 4.7 con el proyecto abierto. F5 enseña el menú. Spine 4.3 abre <span class="ruta">Player_10Diciembre\Player.spine</span>.</li>
+  <li>Una copia del atlas de 766×1078 para el puesto 1. No es el PNG grande de 2790×1536.</li>
+  <li>Carpetas <span class="ruta">puesto-01</span> a <span class="ruta">puesto-10</span> en una carpeta compartida.</li>
+  <li>Impresas, o en pantalla: esta guía para quien dirige, la de diseño para cada puesto y la de SMR para el otro grupo.</li>
+  <li>Un ordenador con proyector. El resto, con Godot o con el programa de dibujo según el grupo.</li>
+</ul>
+
+<h2>Horario</h2>
+<p>Las horas son desde el inicio. Si el taller empieza a las 9:00, la pausa cae a las 11:00.</p>
+<table>
+  <tr><th>Hora</th><th>Min</th><th>Qué ocurre</th><th>Al acabar tiene que existir</th></tr>
+  <tr><td>0:00</td><td>15</td><td>Partida común. Un alumno mueve, dispara, recibe un golpe y abre la pausa con Esc.</td><td>Los dos grupos han visto el menú, la sala y la pausa.</td></tr>
+  <tr><td>0:15</td><td>15</td><td>Reparto. Diseño elige puesto. SMR se apunta a un bloque y, todos, hace un vistazo al árbol de Spine.</td><td>La hoja de asignaciones de esta guía, con nombres.</td></tr>
+  <tr><td>0:30</td><td>90</td><td>Producción. Diseño dibuja. SMR separa animación, carpetas y puntuación.</td><td>Walk e idle en Spine. Puntos funcionando. Boceto de cada puesto a tamaño real.</td></tr>
+  <tr><td>2:00</td><td>10</td><td>Pausa. Nadie exporta ni copia archivos en estos diez minutos.</td><td></td></tr>
+  <tr><td>2:10</td><td>70</td><td>Cierre. Diseño entrega PNG. SMR exporta las cuatro animaciones e integra lo que ya tenga nombre correcto.</td><td>Carpeta de cada puesto con los PNG. Juego con animaciones y con los dibujos de prioridad A.</td></tr>
+  <tr><td>3:20</td><td>30</td><td>Prueba conjunta del nivel 1, con la lista de cierre.</td><td>Una nota por fallo: puesto o bloque, y qué archivo o animación es.</td></tr>
+  <tr><td>3:50</td><td>10</td><td>Cierre. Se lee qué ha entrado y qué se queda para otro día.</td><td>La hoja de asignaciones marcada.</td></tr>
+</table>
+
+<figure>
+  <img src="capturas/juego-sala.png" alt="Sala inicial del juego en Godot">
+  <figcaption>Esto es lo que se enseña a las 0:00. El muñeco ya es Spine. El suelo, los muros, las puertas, el enemigo y los corazones los va a sustituir diseño.</figcaption>
+</figure>
+
+<h2>Asignaciones de diseño</h2>
+<p>Una persona por puesto. Quien acaba antes revisa el PNG de un puesto de prioridad A: nombre, tamaño y si se entiende pequeño. No abre un puesto nuevo.</p>
+<table>
+  <tr><th>Puesto</th><th>Alumno</th><th>Prioridad</th><th>Archivos</th><th>Entrega</th></tr>
+  <tr><td>1. Skins</td><td></td><td>A</td><td>rosa.png y oliva.png. blanco.png y negro.png si da tiempo</td><td>2:40</td></tr>
+  <tr><td>2. Enemigo</td><td></td><td>A</td><td>enemigo_trozo.png, 128×128</td><td>2:40</td></tr>
+  <tr><td>3. Jefe</td><td></td><td>A</td><td>enemigo_jefe.png, 192×192</td><td>2:40</td></tr>
+  <tr><td>4. Corazón</td><td></td><td>A</td><td>corazon.png, 64×64</td><td>2:40</td></tr>
+  <tr><td>5. Disparo</td><td></td><td>A</td><td>recorte.png, 64×32, apunta a la derecha</td><td>2:40</td></tr>
+  <tr><td>6. Suelos</td><td></td><td>B</td><td>suelo.png y suelo_jefe.png, 64×64, sin transparencia</td><td>3:10</td></tr>
+  <tr><td>7. Muro y puerta</td><td></td><td>B</td><td>muro.png 64×64 y puerta_cerrada.png 192×64</td><td>3:10</td></tr>
+  <tr><td>8. Flechas</td><td></td><td>B</td><td>flecha_norte, sur, este y oeste, 64×64</td><td>3:10</td></tr>
+  <tr><td>9. Marcador</td><td></td><td>B</td><td>vida_llena, vida_vacia, 32×32, y cartel.png 480×64 sin texto</td><td>3:10</td></tr>
+  <tr><td>10. Menú</td><td></td><td>B</td><td>titulo.png 640×160 e icono.png 128×128. No redibujar Play, Options ni Exit</td><td>3:10</td></tr>
+</table>
+
+<div class="puesto">
+  <h3>Tareas del puesto, dentro del horario</h3>
+  <ol>
+    <li><strong>0:30 a 0:45.</strong> Abrir la guía de diseño en su puesto. Crear el lienzo con el tamaño exacto. El puesto 1 parte del atlas, no de una pose nueva.</li>
+    <li><strong>0:45 a 1:45.</strong> Dibujar. A la mitad, reducir la vista al tamaño real: unos 32 px el enemigo, 64 px el corazón y el disparo, unos 100 px de alto el muñeco.</li>
+    <li><strong>1:45 a 2:00.</strong> Guardar el PNG con el nombre de la guía, en minúsculas, dentro de su carpeta <span class="ruta">puesto-0N</span>. Comprobar el fondo de ajedrez donde se pidió transparencia.</li>
+    <li><strong>2:10 a 2:40.</strong> Prioridad A: corregir solo nombre, tamaño o un borde que no se lee, y avisar a SMR de que el archivo está listo. Prioridad B: terminar el PNG.</li>
+    <li><strong>2:40 a 3:20.</strong> Jugar el nivel 1. Anotar una frase si un dibujo no se entiende. No abrir los scripts. Una sola corrección, y solo si SMR dice que el archivo no entra por el nombre o el tamaño.</li>
+  </ol>
+</div>
+
+<h2>Asignaciones de 2.º de SMR</h2>
+<p>De 0:30 a 1:10 no hay bloques: todo el grupo sigue la misma práctica en <span class="ruta">Player.spine</span>. Abrir Setup, seleccionar Head, mirar el panel Pesos y abrir la animación walk. A la 1:10 se separan. Quien sobre se queda en el bloque de assets.</p>
+<table>
+  <tr><th>Bloque</th><th>Alumnos</th><th>De 1:10 a 2:00</th><th>De 2:10 a 3:20</th></tr>
+  <tr>
+    <td>Animación, 2 o 3 personas</td>
+    <td></td>
+    <td>Completar walk: la otra pierna y los dos brazos. Crear idle en bucle. No borrar la animación llamada animation.</td>
+    <td>Crear shoot y hurt, cortas y sin bucle. Exportar a <span class="ruta">arte/spine</span>. Parar el juego y darle a Play. Comprobar las cuatro.</td>
+  </tr>
+  <tr>
+    <td>Assets, 2 o 3 personas</td>
+    <td></td>
+    <td>Crear <span class="ruta">arte/enemigos</span>, <span class="ruta">arte/objetos</span>, <span class="ruta">arte/sala</span> y <span class="ruta">arte/interfaz</span>. Dejar el código del sprite preparado y sin sustituir el dibujo hasta que el PNG exista.</td>
+    <td>Copiar cada PNG con el nombre exacto. Integrar primero enemigo, jefe, corazón, disparo y las dos skins. El resto, solo si llega antes de las 3:10.</td>
+  </tr>
+  <tr>
+    <td>Puntuación, 1 o 2 personas</td>
+    <td></td>
+    <td>Añadir <span class="ruta">puntos</span> en <span class="ruta">mazmorra.gd</span>, pasar el tipo en la señal y escribir el número en el marcador. Probar 10, 50 y la tecla R.</td>
+    <td>Si ya funciona, ayudar a assets. Si la consola muestra un error de script, se corrige antes de integrar más dibujos.</td>
+  </tr>
+</table>
+
+<div class="aviso">
+  <strong>Nombres que no se cambian.</strong> El nodo sigue siendo <span class="ruta">MunecoPapel</span>. El hueso de la pierna izquierda sigue siendo <span class="ruta">Left_LEg</span>, con la E mayúscula. Las animaciones se llaman idle, walk, shoot y hurt. Un PNG con otro nombre no entra.
+</div>
+
+<h2>Qué hace quien dirige, en cada corte</h2>
+<table>
+  <tr><th>Hora</th><th>Mirar</th><th>Si no está</th></tr>
+  <tr><td>0:30</td><td>Hoja de nombres completa. Spine abierto en Setup.</td><td>Asignar los puestos que nadie ha cogido, empezando por el 2, el 3, el 4 y el 5.</td></tr>
+  <tr><td>1:10</td><td>SMR ya está separado en los tres bloques. Diseño tiene el lienzo al tamaño de su puesto.</td><td>Sentar a quien siga en el grupo grande en el bloque de assets.</td></tr>
+  <tr><td>2:00</td><td>idle y walk se ven en Spine. Matar un enemigo suma 10. Cada puesto tiene un PNG con el nombre pedido.</td><td>La animación se queda en idle y walk; shoot y hurt pasan al tramo siguiente. La puntuación no se reescribe entera: se anota el fallo y se sigue.</td></tr>
+  <tr><td>2:40</td><td>Prioridad A está en las carpetas de puesto. SMR ha copiado enemigo, jefe, corazón y disparo, o ha dejado el dibujo de código.</td><td>No se acepta un archivo renombrado a mano por SMR para «que encaje». Vuelve al puesto con el nombre de la guía.</td></tr>
+  <tr><td>3:20</td><td>Play desde el menú. Se puede caminar, disparar y pausar.</td><td>Se prueba con lo que haya. Lo que falte se apunta, no se rehace en la prueba.</td></tr>
+</table>
+
+<h2>Prueba de las 3:20</h2>
+<p>Una sola partida, en el ordenador del proyector, nivel 1. Otra persona lee esta lista y marca.</p>
+<ul>
+  <li>Play entra en la sala. WASD mueve. Las flechas disparan. Esc enseña Resume, Options y Exit to Main Menu.</li>
+  <li>Quieto, caminar, disparar y un golpe se ven distintos.</li>
+  <li>Q o E cambia a rosa u oliva, y la silueta no se deforma.</li>
+  <li>Enemigo, jefe, corazón y disparo se distinguen. Si alguno sigue siendo la forma de color, el PNG no estaba o no coincidía el tamaño.</li>
+  <li>Al derrotar al enemigo de la sala de inicio suben 10 puntos. R los vuelve a 0.</li>
+  <li>La consola de Godot no muestra un error nuevo de script.</li>
+</ul>
+
+<h2>Si un bloque se atasca</h2>
+<ul>
+  <li><strong>Walk se ve rota.</strong> Se exporta igual si idle se entiende. En la nota de cierre se escribe «walk pendiente». No se borra la animación vieja <span class="ruta">animation</span>.</li>
+  <li><strong>Falta un PNG de prioridad A a las 2:40.</strong> El juego se queda con la forma de código. Ese puesto no se reabre durante la prueba.</li>
+  <li><strong>La puntuación no compila.</strong> Se vuelve al script guardado antes del cambio. El juego tiene que arrancar. Los puntos quedan anotados como no entregados.</li>
+  <li><strong>Un dibujo se ve negro en el borde.</strong> Es la importación del PNG en Godot, no el dibujo. Lo mira el bloque de assets: compresión sin pérdida, sin mipmaps y con el borde alfa corregido.</li>
+</ul>
+
+<figure>
+  <img src="capturas/juego-menu.png" alt="Menú principal del juego">
+  <figcaption>El menú no se redibuja en este taller, salvo el título y el icono si el puesto 10 llega a tiempo. Play, Options y Exit se quedan así.</figcaption>
+</figure>
+</body>
+</html>

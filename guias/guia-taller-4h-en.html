@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4-hour workshop — Paper Doll</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="cabecera">
+  <p class="meta">Paper Doll · One workshop · graphic design and 2nd-year SMR</p>
+  <h1>4-hour workshop</h1>
+  <p class="meta">Timetable, stations and hand-ins so the game is playable at the end of the afternoon. Drawing steps are in the design guide. Spine, integration and the score are in the 2nd-year SMR guide.</p>
+</div>
+
+<h2>What has to be done at 4 hours</h2>
+<ul>
+  <li>The doll standing, walking, shooting and taking a hit, with the animations idle, walk, shoot and hurt.</li>
+  <li>In the game you can tell the enemy, the boss, the heart and the shot apart. If a PNG has not arrived, the code drawing is still visible.</li>
+  <li>At least two new skins, rosa and oliva, swapped with Q and E.</li>
+  <li>The score: 10 for a normal enemy, 50 for the boss. It stays between rooms and goes back to 0 with R.</li>
+</ul>
+<p>Floor, wall, doors, arrows, HUD, title and icon go in if the PNG has the right name and size before 3:10. The closing playtest does not wait for them.</p>
+
+<h2>Before the room opens</h2>
+<ul>
+  <li>Godot 4.7 with the project open. F5 shows the menu. Spine 4.3 opens <span class="ruta">Player_10Diciembre\Player.spine</span>.</li>
+  <li>A copy of the 766×1078 atlas for station 1. That is not the large 2790×1536 PNG.</li>
+  <li>Folders <span class="ruta">puesto-01</span> to <span class="ruta">puesto-10</span> in a shared folder.</li>
+  <li>Printed, or on screen: this guide for the person running it, the design guide for each station and the SMR guide for the other group.</li>
+  <li>One computer with a projector. The rest, with Godot or the drawing program according to the group.</li>
+</ul>
+
+<h2>Timetable</h2>
+<p>Times are from the start. If the workshop starts at 9:00, the break is at 11:00.</p>
+<table>
+  <tr><th>Time</th><th>Min</th><th>What happens</th><th>This has to exist when it ends</th></tr>
+  <tr><td>0:00</td><td>15</td><td>One shared game. A student moves, shoots, takes a hit and opens pause with Esc.</td><td>Both groups have seen the menu, the room and pause.</td></tr>
+  <tr><td>0:15</td><td>15</td><td>Split. Design picks a station. SMR signs up to a block and, all together, looks at the Spine tree.</td><td>The assignment sheet in this guide, with names.</td></tr>
+  <tr><td>0:30</td><td>90</td><td>Production. Design draws. SMR splits into animation, folders and score.</td><td>Walk and idle in Spine. Points working. A real-size sketch from each station.</td></tr>
+  <tr><td>2:00</td><td>10</td><td>Break. Nobody exports or copies files during these ten minutes.</td><td></td></tr>
+  <tr><td>2:10</td><td>70</td><td>Close. Design hands in PNGs. SMR exports the four animations and integrates whatever already has the right name.</td><td>Each station folder with its PNGs. Game with animations and with the priority A drawings.</td></tr>
+  <tr><td>3:20</td><td>30</td><td>Shared playtest of level 1, with the closing list.</td><td>One note per failure: station or block, and which file or animation it is.</td></tr>
+  <tr><td>3:50</td><td>10</td><td>Close. Read out what went in and what stays for another day.</td><td>The assignment sheet marked.</td></tr>
+</table>
+
+<figure>
+  <img src="capturas/juego-sala.png" alt="Starting room of the game in Godot">
+  <figcaption>This is what you show at 0:00. The doll is already Spine. Design will replace the floor, the walls, the doors, the enemy and the hearts.</figcaption>
+</figure>
+
+<h2>Design assignments</h2>
+<p>One person per station. Whoever finishes early checks a priority A PNG: name, size and whether it reads when small. They do not open a new station.</p>
+<table>
+  <tr><th>Station</th><th>Student</th><th>Priority</th><th>Files</th><th>Hand-in</th></tr>
+  <tr><td>1. Skins</td><td></td><td>A</td><td>rosa.png and oliva.png. blanco.png and negro.png if there is time</td><td>2:40</td></tr>
+  <tr><td>2. Enemy</td><td></td><td>A</td><td>enemigo_trozo.png, 128×128</td><td>2:40</td></tr>
+  <tr><td>3. Boss</td><td></td><td>A</td><td>enemigo_jefe.png, 192×192</td><td>2:40</td></tr>
+  <tr><td>4. Heart</td><td></td><td>A</td><td>corazon.png, 64×64</td><td>2:40</td></tr>
+  <tr><td>5. Shot</td><td></td><td>A</td><td>recorte.png, 64×32, pointing right</td><td>2:40</td></tr>
+  <tr><td>6. Floors</td><td></td><td>B</td><td>suelo.png and suelo_jefe.png, 64×64, no transparency</td><td>3:10</td></tr>
+  <tr><td>7. Wall and door</td><td></td><td>B</td><td>muro.png 64×64 and puerta_cerrada.png 192×64</td><td>3:10</td></tr>
+  <tr><td>8. Arrows</td><td></td><td>B</td><td>flecha_norte, sur, este and oeste, 64×64</td><td>3:10</td></tr>
+  <tr><td>9. HUD</td><td></td><td>B</td><td>vida_llena, vida_vacia, 32×32, and cartel.png 480×64 with no text</td><td>3:10</td></tr>
+  <tr><td>10. Menu</td><td></td><td>B</td><td>titulo.png 640×160 and icono.png 128×128. Do not redraw Play, Options or Exit</td><td>3:10</td></tr>
+</table>
+
+<div class="puesto">
+  <h3>Station tasks, inside the timetable</h3>
+  <ol>
+    <li><strong>0:30 to 0:45.</strong> Open the design guide at their station. Create the canvas at the exact size. Station 1 starts from the atlas, not from a new pose.</li>
+    <li><strong>0:45 to 1:45.</strong> Draw. Halfway through, zoom out to real size: about 32 px for the enemy, 64 px for the heart and the shot, about 100 px tall for the doll.</li>
+    <li><strong>1:45 to 2:00.</strong> Save the PNG with the name from the guide, lowercase, inside their <span class="ruta">puesto-0N</span> folder. Check the checkerboard where transparency was asked for.</li>
+    <li><strong>2:10 to 2:40.</strong> Priority A: fix only the name, the size or an edge that does not read, and tell SMR the file is ready. Priority B: finish the PNG.</li>
+    <li><strong>2:40 to 3:20.</strong> Play level 1. Write one sentence if a drawing does not read. Do not open the scripts. One correction only, and only if SMR says the file is rejected because of the name or the size.</li>
+  </ol>
+</div>
+
+<h2>2nd-year SMR assignments</h2>
+<p>From 0:30 to 1:10 there are no blocks: the whole group follows the same practice in <span class="ruta">Player.spine</span>. Open Setup, select Head, look at the Weights panel and open the walk animation. At 1:10 they split. Anyone left over stays on the assets block.</p>
+<table>
+  <tr><th>Block</th><th>Students</th><th>From 1:10 to 2:00</th><th>From 2:10 to 3:20</th></tr>
+  <tr>
+    <td>Animation, 2 or 3 people</td>
+    <td></td>
+    <td>Finish walk: the other leg and both arms. Create a looping idle. Do not delete the animation named animation.</td>
+    <td>Create shoot and hurt, short and not looping. Export to <span class="ruta">arte/spine</span>. Stop the game and press Play. Check all four.</td>
+  </tr>
+  <tr>
+    <td>Assets, 2 or 3 people</td>
+    <td></td>
+    <td>Create <span class="ruta">arte/enemigos</span>, <span class="ruta">arte/objetos</span>, <span class="ruta">arte/sala</span> and <span class="ruta">arte/interfaz</span>. Leave the sprite code ready and do not replace the drawing until the PNG exists.</td>
+    <td>Copy each PNG with the exact name. Integrate enemy, boss, heart, shot and the two skins first. The rest only if it arrives before 3:10.</td>
+  </tr>
+  <tr>
+    <td>Score, 1 or 2 people</td>
+    <td></td>
+    <td>Add <span class="ruta">puntos</span> in <span class="ruta">mazmorra.gd</span>, pass the type on the signal and write the number on the HUD. Test 10, 50 and the R key.</td>
+    <td>If it already works, help assets. If the console shows a script error, fix it before integrating more drawings.</td>
+  </tr>
+</table>
+
+<div class="aviso">
+  <strong>Names that stay.</strong> The node is still <span class="ruta">MunecoPapel</span>. The left-leg bone is still <span class="ruta">Left_LEg</span>, with a capital E. The animations are named idle, walk, shoot and hurt. A PNG with another name does not go in.
+</div>
+
+<h2>What the person running it checks</h2>
+<table>
+  <tr><th>Time</th><th>Look at</th><th>If it is not there</th></tr>
+  <tr><td>0:30</td><td>Name sheet filled in. Spine open in Setup.</td><td>Assign the stations nobody picked, starting with 2, 3, 4 and 5.</td></tr>
+  <tr><td>1:10</td><td>SMR is already split into the three blocks. Design has a canvas at their station’s size.</td><td>Sit anyone still in the big group on the assets block.</td></tr>
+  <tr><td>2:00</td><td>idle and walk are visible in Spine. Killing an enemy adds 10. Each station has a PNG with the required name.</td><td>Animation stays on idle and walk; shoot and hurt move to the next slot. The score is not rewritten from scratch: note the failure and carry on.</td></tr>
+  <tr><td>2:40</td><td>Priority A is in the station folders. SMR has copied enemy, boss, heart and shot, or has left the code drawing.</td><td>SMR does not rename a file by hand so that it “fits”. It goes back to the station with the name from the guide.</td></tr>
+  <tr><td>3:20</td><td>Play from the menu. You can walk, shoot and pause.</td><td>Play with whatever is there. What is missing is written down, not rebuilt during the playtest.</td></tr>
+</table>
+
+<h2>The 3:20 playtest</h2>
+<p>One game, on the projector computer, level 1. Someone else reads this list and ticks it.</p>
+<ul>
+  <li>Play enters the room. WASD moves. The arrow keys shoot. Esc shows Resume, Options and Exit to Main Menu.</li>
+  <li>Standing, walking, shooting and a hit look different.</li>
+  <li>Q or E changes to rosa or oliva, and the silhouette does not warp.</li>
+  <li>Enemy, boss, heart and shot can be told apart. If one is still the coloured shape, the PNG was missing or the size did not match.</li>
+  <li>Defeating the enemy in the starting room adds 10 points. R sets them back to 0.</li>
+  <li>The Godot console shows no new script error.</li>
+</ul>
+
+<h2>If a block gets stuck</h2>
+<ul>
+  <li><strong>Walk looks broken.</strong> Export anyway if idle reads. On the closing note write “walk still to do”. Do not delete the old <span class="ruta">animation</span> clip.</li>
+  <li><strong>A priority A PNG is missing at 2:40.</strong> The game keeps the code shape. That station is not reopened during the playtest.</li>
+  <li><strong>The score does not compile.</strong> Go back to the script saved before the change. The game has to start. Points are marked as not handed in.</li>
+  <li><strong>A drawing has a black edge.</strong> That is the PNG import in Godot, not the drawing. The assets block looks at it: lossless compression, no mipmaps, fix alpha border on.</li>
+</ul>
+
+<figure>
+  <img src="capturas/juego-menu.png" alt="Main menu of the game">
+  <figcaption>The menu is not redrawn in this workshop, except the title and the icon if station 10 arrives in time. Play, Options and Exit stay like this.</figcaption>
+</figure>
+</body>
+</html>

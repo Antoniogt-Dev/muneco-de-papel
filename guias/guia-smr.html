@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía de 2.º SMR — Muñeco de Papel</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="cabecera">
+  <p class="meta">Muñeco de Papel · 2.º de SMR · Godot 4.7 y Spine 4.3</p>
+  <h1>Guía de 2.º de SMR</h1>
+  <p class="meta">Animar el personaje, integrar los dibujos de diseño gráfico y programar la puntuación.</p>
+</div>
+
+<h2>Qué vais a hacer</h2>
+<p>El juego ya corre: salas, puertas, enemigos, corazones y disparo. El muñeco es una malla de Spine. Os repartís en tres bloques. Todo el grupo hace primero la parte de Spine, aunque luego solo un equipo termine las animaciones.</p>
+<ol>
+  <li><strong>Animar</strong> en Spine: idle, walk, shoot y hurt, con esos nombres.</li>
+  <li><strong>Integrar</strong> los PNG del equipo de diseño en las carpetas del juego.</li>
+  <li><strong>Programar</strong> la puntuación al derrotar enemigos y mostrarla en el marcador.</li>
+</ol>
+<p>El proyecto está en <span class="ruta">https://github.com/Antoniogt-Dev/muneco-de-papel</span>. Se abre con Godot 4.7, importando <span class="ruta">project.godot</span>. La escena principal es <span class="ruta">res://escenas/juego.tscn</span>.</p>
+<div class="aviso">
+  El archivo de Spine no se guarda dentro de Godot. Está en el escritorio: <span class="ruta">Player_10Diciembre\Player.spine</span>, junto a la textura <span class="ruta">player_NoBackground.png</span>.
+</div>
+
+<h2>Así se ve ahora en Godot</h2>
+<p>F5 abre el menú. Play entra en la sala de inicio. Esc pausa la partida. Estas tres pantallas son la referencia de lo que tenéis que dejar funcionando al integrar los dibujos.</p>
+<figure>
+  <img src="capturas/juego-menu.png" alt="Menú principal en Godot">
+  <figcaption>Figura A. Menú principal. El título lo puede sustituir titulo.png. Los botones Play, Options y Exit no se redibujan.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/juego-sala.png" alt="Sala inicial en Godot">
+  <figcaption>Figura B. Nivel 1, sala de inicio. El muñeco ya sale de Spine. El enemigo, el suelo, los muros, las puertas y los corazones siguen siendo formas de código.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/juego-pausa.png" alt="Menú de pausa en Godot">
+  <figcaption>Figura C. Pausa, con Esc. Los botones son Resume, Options y Exit to Main Menu.</figcaption>
+</figure>
+
+<h2>1. Abrir el personaje en Spine</h2>
+<p>Abrid <span class="ruta">Player.spine</span> con Spine 4.3. Arriba a la izquierda pone SETUP: es la pose de reposo, la que no es una animación. En el árbol de la derecha está el esqueleto.</p>
+<figure>
+  <img src="capturas/01-setup-huesos.png" alt="Vista Setup de Spine con el muñeco y el árbol de huesos">
+  <figcaption>Figura 1. Setup. El muñeco, el panel de pesos y el árbol con huesos, malla, Skin1 y las animaciones animation y walk.</figcaption>
+</figure>
+<p>La imagen que usa la malla es <span class="ruta">player_NoBackground.png</span>, 2790×1536, sin fondo. Si hicierais el proyecto desde cero, el orden sería este:</p>
+<ol>
+  <li>Nuevo proyecto de Spine y guardar el <span class="ruta">.spine</span> en la misma carpeta que el PNG.</li>
+  <li>Arrastrar <span class="ruta">player_NoBackground.png</span> a la vista. Spine crea la imagen en el nodo Imágenes del árbol.</li>
+  <li>Crear una ranura colgando de <span class="ruta">root</span> y, dentro, un adjunto de tipo malla con esa imagen. En este archivo la ranura y la malla se llaman las dos <span class="ruta">player_NoBackground</span>.</li>
+  <li>Con la malla seleccionada, en sus propiedades tiene que estar marcada la casilla Malla. El botón Editar malla sirve para mover los vértices.</li>
+</ol>
+<figure>
+  <img src="capturas/00-textura-personaje.png" alt="Textura del personaje sobre fondo claro">
+  <figcaption>Figura 2. La textura, sin fondo. Los brazos salen a los lados y las piernas forman una A. No cambiéis esa pose en el dibujo: los pesos están hechos para ella.</figcaption>
+</figure>
+
+<h2>2. Los huesos</h2>
+<p>Un hueso nuevo se crea con el botón Crear, abajo a la izquierda. El primer clic marca el padre y el arrastre marca la punta. El hueso siempre cuelga de otro. Si el padre está mal, en el panel del hueso se cambia el campo Padre.</p>
+<p>Este esqueleto ya tiene 10 huesos. No los renombréis: el juego y los pesos usan estos nombres. La pierna izquierda está escrita <span class="ruta">Left_LEg</span>, con la E mayúscula. Si la corregís, también hay que corregirla en <span class="ruta">scripts/muneco_papel.gd</span>.</p>
+<table>
+  <tr><th>Hueso</th><th>Cuelga de</th><th>Qué mueve</th></tr>
+  <tr><td>root</td><td>nadie</td><td>Todo el cuerpo</td></tr>
+  <tr><td>Upper_Back</td><td>root</td><td>Torso</td></tr>
+  <tr><td>Lower_Back</td><td>Upper_Back</td><td>Cintura</td></tr>
+  <tr><td>Hip</td><td>Lower_Back</td><td>Cadera</td></tr>
+  <tr><td>Right_Leg</td><td>Hip</td><td>Pierna derecha</td></tr>
+  <tr><td>Left_LEg</td><td>Hip</td><td>Pierna izquierda</td></tr>
+  <tr><td>Neck</td><td>Upper_Back</td><td>Cuello</td></tr>
+  <tr><td>Head</td><td>Neck</td><td>Cabeza</td></tr>
+  <tr><td>Left_Arm</td><td>Neck</td><td>Brazo izquierdo</td></tr>
+  <tr><td>Right_Arm</td><td>Neck</td><td>Brazo derecho</td></tr>
+</table>
+<figure>
+  <img src="capturas/02-hueso-cabeza.png" alt="Hueso Head seleccionado">
+  <figcaption>Figura 3. Hueso Head seleccionado. Abajo se ve la cadena root, Upper_Back, Neck, Head, y los valores de rotación, traslado y largo.</figcaption>
+</figure>
+<p>Para comprobar un hueso: clic en su nombre en el árbol. En la vista aparece el eje. Rotar y Trasladar, abajo a la izquierda, lo mueven. En Setup ese movimiento cambia la pose base. En el modo Animado, el mismo gesto crea una clave de animación.</p>
+
+<h2>3. La malla y los pesos</h2>
+<p>La figura no son piezas sueltas. Es una sola malla: los vértices del dibujo siguen a los huesos según un peso. Si el peso de la cabeza está en el hueso Head, al rotar Head se mueve la cabeza y el torso se queda.</p>
+<ol>
+  <li>En el árbol, seleccionad la malla <span class="ruta">player_NoBackground</span> (el nodo con el icono de imagen, debajo de la ranura).</li>
+  <li>Abrid la vista Pesos. Arriba a la derecha, Vistas, Pesos. También vale el atajo Alt+W.</li>
+  <li>La lista Huesos muestra cada hueso con un color. Influencia 4 significa que cada vértice puede obedecer hasta a cuatro huesos.</li>
+  <li>Modo Directo pinta el peso a mano. Automático reparte el peso según la distancia a los huesos. Suavizar evita saltos. Soldadura une vértices que deben moverse juntos.</li>
+</ol>
+<figure>
+  <img src="capturas/04-malla-y-pesos.png" alt="Malla con vértices y lista de pesos">
+  <figcaption>Figura 4. Malla seleccionada. Los puntos azules son los vértices. A la derecha, cada hueso tiene un color en el panel Pesos.</figcaption>
+</figure>
+<p>Probadlo antes de animar: en Setup, rotad Head un poco y comprobad que se deforma la cabeza. Deshaced con Ctrl+Z. Si se estira el torso entero, el peso de esos vértices no está en Head.</p>
+
+<h2>4. Animar</h2>
+<p>El interruptor de arriba a la izquierda cambia de SETUP a ANIMADO. En Animado, abajo aparece la Hoja de planificación. Con Clave automática encendida, cada movimiento de un hueso guarda una clave en el fotograma donde está el cursor de tiempo.</p>
+<figure>
+  <img src="capturas/05-animacion-walk.png" alt="Hoja de planificación de la animación walk">
+  <figcaption>Figura 5. Modo Animado, animación walk. Hay claves de rotación en root y en Left_LEg. Falta el resto de las piernas y de los brazos.</figcaption>
+</figure>
+<p>El proyecto va a 30 fotogramas por segundo. Para crear una clave a mano: moved el tiempo, moved el hueso y pulsad la clave, o dejad Clave automática. Para borrar una clave, seleccionadla en la hoja y suprimidla.</p>
+<p>El juego solo reconoce estos cuatro nombres. Si la animación se llama de otra forma, no se dispara.</p>
+<table>
+  <tr><th>Nombre</th><th>Cuándo la pide el juego</th><th>Qué tiene que verse</th></tr>
+  <tr><td>idle</td><td>El personaje está quieto</td><td>Un ciclo corto. Un balanceo leve de brazos o de la cabeza. Que vuelva al primer fotograma.</td></tr>
+  <tr><td>walk</td><td>Mientras camina con WASD</td><td>Piernas alternas y brazos al contrario. Ahora mismo solo hay claves en root y en Left_LEg: hay que completarla.</td></tr>
+  <tr><td>shoot</td><td>Al disparar con las flechas</td><td>Un gesto corto del brazo. No sustituye al caminar: solo clavea el brazo que lanza.</td></tr>
+  <tr><td>hurt</td><td>Cuando recibe un golpe</td><td>Un encogido breve. También corto.</td></tr>
+</table>
+<p>Dejad en bucle idle y walk. shoot y hurt no hacen falta en bucle: el juego las corta al terminar. La animación llamada <span class="ruta">animation</span> es una prueba vieja. No la borréis, pero no la uséis como entrega. El juego, si no encuentra idle, usa esa prueba como pose quieta.</p>
+
+<h2>5. Exportar al juego</h2>
+<p>Godot no abre el <span class="ruta">.spine</span>. Hay que exportar JSON y el atlas a la carpeta <span class="ruta">arte/spine</span> del proyecto. Los ajustes ya están en <span class="ruta">arte/spine/export-json.json</span>. Desde una consola:</p>
+<pre>Spine.com -i "C:\Users\anton\Desktop\Player_10Diciembre\Player.spine" -o "ruta\del\proyecto\arte\spine" -e "ruta\del\proyecto\arte\spine\export-json.json"</pre>
+<p>Tienen que quedar <span class="ruta">skeleton.json</span>, <span class="ruta">Player.atlas</span> y <span class="ruta">Player.png</span>. Parad el juego y dadle a Play. Si el borde transparente se ve negro, en la importación de <span class="ruta">Player.png</span> dejad compresión sin pérdida, sin mipmaps y con corregir borde alfa.</p>
+<p>Comprobad en la partida: quieto, caminar, disparar y recibir un golpe. Si walk no se nota, la exportación no trae una animación con ese nombre o las claves no mueven los huesos.</p>
+
+<h2>6. Integrar los dibujos</h2>
+<p>Diseño entrega PNG. Vosotros los copiáis y, donde el juego dibuja una forma, ponéis el sprite. No cambiéis el nombre del nodo <span class="ruta">MunecoPapel</span>.</p>
+<table>
+  <tr><th>PNG</th><th>Dónde va</th><th>Qué sustituye</th></tr>
+  <tr><td>Las skins, 766×1078</td><td><span class="ruta">arte/skins/</span></td><td>Nada de código. El juego lee la carpeta. Q y E cambian la skin. <span class="ruta">activa.txt</span> guarda la elegida.</td></tr>
+  <tr><td>enemigo_trozo.png y enemigo_jefe.png</td><td><span class="ruta">arte/enemigos/</span></td><td>El dibujo de <span class="ruta">scripts/enemigo.gd</span>. La barra de vida se queda.</td></tr>
+  <tr><td>corazon.png</td><td><span class="ruta">arte/objetos/</span></td><td>El polígono de <span class="ruta">scripts/corazon_papel.gd</span>.</td></tr>
+  <tr><td>recorte.png</td><td><span class="ruta">arte/objetos/</span></td><td>El dibujo de <span class="ruta">scripts/proyectil.gd</span>.</td></tr>
+  <tr><td>suelo, muro, puerta, flechas</td><td><span class="ruta">arte/sala/</span></td><td>Los rectángulos de <span class="ruta">scripts/sala.gd</span>, función <span class="ruta">_draw</span>.</td></tr>
+  <tr><td>vida_llena, vida_vacia, cartel</td><td><span class="ruta">arte/interfaz/</span></td><td>Los corazones y el aviso de <span class="ruta">scripts/hud.gd</span>.</td></tr>
+  <tr><td>titulo.png e icono.png</td><td><span class="ruta">arte/interfaz/</span></td><td>El título del menú en <span class="ruta">scripts/menus.gd</span>. El icono se asigna en los ajustes del proyecto.</td></tr>
+</table>
+<p>Para un sprite dentro de un nodo que antes se dibujaba solo, el patrón es este. El ejemplo es el enemigo: se crea al entrar en el árbol y se elige la textura según <span class="ruta">tipo_enemigo</span>.</p>
+<pre>var ruta := "res://arte/enemigos/enemigo_trozo.png"
+if tipo_enemigo == "jefe":
+    ruta = "res://arte/enemigos/enemigo_jefe.png"
+var sprite := Sprite2D.new()
+sprite.texture = load(ruta)
+sprite.scale = Vector2(radio * 2.0, radio * 2.0) / Vector2(sprite.texture.get_width(), sprite.texture.get_height())
+add_child(sprite)</pre>
+<p>El radio del enemigo normal es 16 y el del jefe es 28, así que el sprite ocupa el mismo sitio que la forma antigua. En <span class="ruta">_draw</span> quitad el cuerpo y dejad la barra de vida. Si el PNG no está, no rompáis el juego: comprobad <span class="ruta">ResourceLoader.exists(ruta)</span> y, si falta, seguid con el dibujo de código.</p>
+<p>Las baldosas de 64×64 coinciden con <span class="ruta">Sala.TILE</span>. Una puerta cerrada son tres casillas: 192×64.</p>
+
+<h2>7. Programar la puntuación</h2>
+<p>Al derrotar un enemigo se suman puntos y se ven en el marcador. 10 puntos el enemigo normal, 50 el jefe. La puntuación no se borra al cambiar de sala ni al pasar de nivel. Sí se borra al pulsar R o al empezar otra partida.</p>
+<ol>
+  <li>En <span class="ruta">scripts/mazmorra.gd</span>, añadid <span class="ruta">var puntos := 0</span>. En <span class="ruta">_regenerar</span>, si el argumento <span class="ruta">revivir_jugador</span> es verdadero, poned <span class="ruta">puntos = 0</span>. Ese camino es el de R y el de una partida nueva. Al pasar de nivel, <span class="ruta">revivir_jugador</span> llega en falso y los puntos se quedan.</li>
+  <li>En <span class="ruta">scripts/sala.gd</span>, la línea que conecta la señal ahora es <span class="ruta">enemigo.derrotado.connect(_al_derrotar_enemigo)</span>. Cambiadla para pasar el tipo:</li>
+</ol>
+<pre>enemigo.derrotado.connect(_al_derrotar_enemigo.bind(tipo))</pre>
+<ol start="3">
+  <li>La función pasa a recibir el tipo. Sumad antes de abrir las puertas:</li>
+</ol>
+<pre>func _al_derrotar_enemigo(tipo: String) -> void:
+    var mazmorra := get_parent() as Mazmorra
+    if mazmorra:
+        mazmorra.puntos += 50 if tipo == "jefe" else 10
+    enemigos_vivos -= 1
+    if enemigos_vivos &lt;= 0 and not despejada:
+        _abrir_puertas()
+        sala_despejada.emit()</pre>
+<ol start="4">
+  <li>En <span class="ruta">scripts/hud.gd</span>, en <span class="ruta">_dibujar_titulo</span>, debajo del nivel, dibujad <span class="ruta">"Puntos %d" % mazmorra.puntos</span>.</li>
+</ol>
+<p>Probadlo: matad un enemigo y tienen que subir 10. El jefe, 50. Cambiad de sala y el número sigue. R lo vuelve a cero.</p>
+
+<h2>Cómo comprobar la entrega</h2>
+<ul>
+  <li>F5, Play. El muñeco quieto usa idle. Al caminar, walk. Al disparar, shoot. Al recibir daño, hurt.</li>
+  <li>Q y E cambian de skin, incluidas las nuevas de diseño si el PNG mide 766×1078.</li>
+  <li>Enemigo, jefe, corazón, disparo, suelo, muro y puertas se ven con los PNG. Si falta un archivo, se sigue viendo el dibujo antiguo.</li>
+  <li>Los puntos suben, se conservan entre salas y se reinician con R.</li>
+  <li>La consola de Godot no muestra errores nuevos de script.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guion completo — Muñeco de Papel</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="cabecera">
+  <p class="meta">Muñeco de Papel · Guion de la actividad · diseño gráfico y 2.º de SMR</p>
+  <h1>Guion completo</h1>
+  <p class="meta">Un videojuego de salas en Godot 4.7. Diseño entrega los dibujos. 2.º de SMR anima el muñeco en Spine 4.3, los integra y añade la puntuación.</p>
+</div>
+
+<h2>Cómo está montado</h2>
+<p>El juego se llama Muñeco de Papel. Hay 5 niveles de salas, enemigos, un corazón que cura y un disparo de recortes. Se mueve con WASD, se dispara con las flechas, Esc abre la pausa y R reinicia el nivel.</p>
+<p>El código está en <span class="ruta">https://github.com/Antoniogt-Dev/muneco-de-papel</span>. El archivo de Spine, con la textura, está en el escritorio: <span class="ruta">Player_10Diciembre\Player.spine</span> y <span class="ruta">player_NoBackground.png</span>.</p>
+<p>El muñeco no lo dibuja el juego a mano. El nodo <span class="ruta">MunecoPapel</span> lee el esqueleto exportado en <span class="ruta">arte/spine</span>. Si el JSON trae animaciones llamadas idle, walk, shoot o hurt, las reproduce. Las skins de color están en <span class="ruta">arte/skins</span>. Q y E las cambian.</p>
+<p>Hoy el esqueleto tiene los huesos root, Upper_Back, Neck, Head, Left_Arm, Right_Arm, Lower_Back, Hip, Right_Leg y Left_LEg. Hay dos animaciones: <span class="ruta">animation</span>, una prueba, y <span class="ruta">walk</span>, a medias: solo rota root y Left_LEg. La silueta ya está pesada. No hay que rehacerla.</p>
+<figure>
+  <img src="capturas/juego-menu.png" alt="Menú principal en Godot">
+  <figcaption>Menú principal, al pulsar F5. Play entra en la partida.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/juego-sala.png" alt="Sala inicial en Godot">
+  <figcaption>Sala de inicio del nivel 1. El muñeco ya es la malla de Spine. El resto sigue dibujado con formas de color.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/juego-pausa.png" alt="Pausa en Godot">
+  <figcaption>Pausa con Esc: Resume, Options y Exit to Main Menu.</figcaption>
+</figure>
+
+<h2>Reparto</h2>
+<table>
+  <tr><th>Grupo</th><th>Quién</th><th>Entrega</th></tr>
+  <tr><td>Diseño gráfico</td><td>Unas 10 personas, un puesto cada una</td><td>PNG con el nombre fijado en su guía</td></tr>
+  <tr><td>SMR, bloque Spine</td><td>Quien termine las animaciones</td><td>idle, walk, shoot y hurt exportadas a <span class="ruta">arte/spine</span></td></tr>
+  <tr><td>SMR, bloque assets</td><td>Quien integre los dibujos</td><td>PNG colocados y visibles en la partida. Si falta un archivo, se sigue viendo el dibujo de código</td></tr>
+  <tr><td>SMR, bloque código</td><td>Quien programe</td><td>Puntos: 10 el enemigo normal, 50 el jefe. Se conservan entre salas y vuelven a 0 con R</td></tr>
+</table>
+<p>Las otras dos guías son el material de cada clase. Esta es la del profesorado: el orden de las sesiones y el criterio de cierre. Los pasos de Spine y el código de la puntuación están también aquí, para no depender de la otra guía durante la clase.</p>
+
+<h2>Guion de las sesiones</h2>
+
+<div class="sesion">
+  <h3>Sesión 1. Ver el juego y repartir</h3>
+  <ol>
+    <li>Abrir el proyecto en Godot y pulsar F5. Jugar un minuto: moverse, disparar, recibir un golpe, abrir una puerta.</li>
+    <li>Enseñar el muñeco en Spine, en Setup, con el árbol de huesos a la vista. Que vean que el dibujo y el esqueleto ya existen.</li>
+    <li>Diseño se lleva su guía y elige puesto. SMR se lleva la suya. Los dos grupos anotan la carpeta donde dejarán la entrega.</li>
+  </ol>
+</div>
+
+<div class="sesion">
+  <h3>Sesión 2. Producir</h3>
+  <p>Diseño dibuja. El puesto 1 trabaja encima de la silueta, no inventa otra pose. El resto mide el lienzo que pide su puesto.</p>
+  <p>SMR, todos, hace la práctica de Spine de su guía: abrir el archivo, seleccionar un hueso, mirar los pesos y entrar en la animación walk. Al final de la sesión el bloque de animación se queda con idle y con walk completada. No exportan todavía si la animación se ve rota en Spine.</p>
+</div>
+
+<div class="sesion">
+  <h3>Sesión 3. Cerrar piezas</h3>
+  <p>Diseño revisa el PNG a tamaño real y lo entrega con el nombre exacto. SMR termina shoot y hurt, exporta a <span class="ruta">arte/spine</span> y comprueba las cuatro animaciones dentro de la partida.</p>
+</div>
+
+<div class="sesion">
+  <h3>Sesión 4. Juntar</h3>
+  <p>SMR copia los PNG a <span class="ruta">arte/skins</span>, <span class="ruta">arte/enemigos</span>, <span class="ruta">arte/objetos</span>, <span class="ruta">arte/sala</span> y <span class="ruta">arte/interfaz</span>. Sustituye el dibujo de código solo donde el archivo existe. En paralelo, el bloque de código añade la puntuación.</p>
+  <p>Diseño, si ya entregó, se sienta a probar y anota qué dibujo no se entiende en el juego. No reabre los scripts.</p>
+</div>
+
+<div class="sesion">
+  <h3>Sesión 5. Probar juntos</h3>
+  <p>Una partida de principio a fin en el nivel 1. Se mira la lista de cierre de esta guía. Lo que falle se anota con el puesto o el bloque responsable, no se rehace entero en la sesión.</p>
+</div>
+
+<h2>Puestos de diseño</h2>
+<table>
+  <tr><th>Puesto</th><th>Archivos</th><th>Tamaño</th><th>Cuidado</th></tr>
+  <tr><td>1. Skins</td><td>rosa, oliva, blanco, negro</td><td>766×1078</td><td>Misma silueta. Solo cambia el color. El blanco es roto, no puro.</td></tr>
+  <tr><td>2. Enemigo</td><td>enemigo_trozo.png</td><td>128×128</td><td>Se verá a unos 32 px. Sin barra de vida.</td></tr>
+  <tr><td>3. Jefe</td><td>enemigo_jefe.png</td><td>192×192</td><td>Granate, más grande que el normal.</td></tr>
+  <tr><td>4. Corazón</td><td>corazon.png</td><td>64×64</td><td>Objeto que cura.</td></tr>
+  <tr><td>5. Disparo</td><td>recorte.png</td><td>64×32</td><td>Apunta a la derecha. El juego lo gira.</td></tr>
+  <tr><td>6. Suelos</td><td>suelo.png, suelo_jefe.png</td><td>64×64</td><td>Sin transparencia. Bordes que casen.</td></tr>
+  <tr><td>7. Muro y puerta</td><td>muro.png, puerta_cerrada.png</td><td>64×64 y 192×64</td><td>La puerta es horizontal.</td></tr>
+  <tr><td>8. Flechas</td><td>flecha_norte, sur, este, oeste</td><td>64×64</td><td>Fondo transparente.</td></tr>
+  <tr><td>9. Marcador</td><td>vida_llena, vida_vacia, cartel</td><td>32×32 y 480×64</td><td>El cartel no lleva texto.</td></tr>
+  <tr><td>10. Menú</td><td>titulo.png, icono.png</td><td>640×160 y 128×128</td><td>No redibujar los botones Play, Options y Exit.</td></tr>
+</table>
+<p>Paleta para que los dos grupos no discutan el color: mesa #6E4B32, suelo #F0E2C4, suelo final #E7CBB8, muro #4A3428, enemigo #E07A3D, jefe #9C3140, corazón #E23B3B, texto #F3E6CF.</p>
+<figure>
+  <img src="capturas/00-textura-personaje.png" alt="Textura del muñeco">
+  <figcaption>Textura del puesto 1. Cualquier skin tiene que coincidir con esta pose.</figcaption>
+</figure>
+
+<h2>Spine, para dirigir la práctica de SMR</h2>
+<p>Dejad el proyector en Spine con <span class="ruta">Player.spine</span>. El orden que siguen los alumnos es el de las figuras.</p>
+<figure>
+  <img src="capturas/01-setup-huesos.png" alt="Setup y árbol de huesos">
+  <figcaption>Figura 1. Setup. Árbol con la malla, los huesos, Skin1, animation y walk.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/02-hueso-cabeza.png" alt="Hueso de la cabeza">
+  <figcaption>Figura 2. Head seleccionado. Se enseña la cadena de padres y que Rotar en Setup cambia la pose base.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/04-malla-y-pesos.png" alt="Malla y pesos">
+  <figcaption>Figura 3. Malla y panel Pesos. Cada hueso tiene un color. Influencia 4.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/05-animacion-walk.png" alt="Animación walk">
+  <figcaption>Figura 4. Modo Animado. walk solo tiene claves en root y en Left_LEg. Ese es el hueco que tienen que completar, y luego idle, shoot y hurt.</figcaption>
+</figure>
+<p>Nombres de animación que el juego acepta: idle, walk, shoot, hurt. Huesos que no se renombran, sobre todo <span class="ruta">Left_LEg</span>. Exportación a <span class="ruta">arte/spine</span> con el JSON de ajustes que ya está en esa carpeta:</p>
+<pre>Spine.com -i "C:\Users\anton\Desktop\Player_10Diciembre\Player.spine" -o "ruta\del\proyecto\arte\spine" -e "ruta\del\proyecto\arte\spine\export-json.json"</pre>
+<p>Tienen que aparecer <span class="ruta">skeleton.json</span>, <span class="ruta">Player.atlas</span> y <span class="ruta">Player.png</span>. Después, parar el juego y darle a Play.</p>
+
+<h2>La puntuación</h2>
+<p>El enemigo ya emite la señal <span class="ruta">derrotado</span>. La sala la escucha en <span class="ruta">_al_derrotar_enemigo</span>, pero no sabe el tipo. El cambio es pasar el tipo al conectar la señal, en <span class="ruta">_spawnear_enemigos</span>:</p>
+<pre>enemigo.derrotado.connect(_al_derrotar_enemigo.bind(tipo))</pre>
+<p>En <span class="ruta">Mazmorra</span>, una variable <span class="ruta">puntos</span>. Se pone a cero solo cuando <span class="ruta">_regenerar</span> revive al jugador, que es R y una partida nueva. Al pasar de nivel no se toca. La sala suma 50 si el tipo es jefe y 10 en cualquier otro caso, y el HUD escribe el número debajo del nivel.</p>
+
+<h2>Lista de cierre</h2>
+<ul>
+  <li>La partida arranca y se puede caminar, disparar y cambiar de sala.</li>
+  <li>Quieto, caminar, disparar y golpe usan idle, walk, shoot y hurt.</li>
+  <li>Q y E enseñan las skins nuevas, del mismo tamaño que el atlas.</li>
+  <li>Se distinguen el enemigo normal y el jefe, el corazón, el disparo, el suelo, el muro y la puerta.</li>
+  <li>Si se quita un PNG de la entrega, el juego sigue abriendo con el dibujo antiguo.</li>
+  <li>Los puntos suben, siguen al cambiar de sala y vuelven a cero con R.</li>
+  <li>El depurador no muestra errores nuevos de script.</li>
+</ul>
+<p>Las guías de cada clase están en la misma carpeta que este guion: <span class="ruta">Guia-diseno-grafico.pdf</span> y <span class="ruta">Guia-2SMR.pdf</span>. La versión en inglés de las tres es <span class="ruta">Guia-completa-Muneco-de-Papel-EN.pdf</span>, <span class="ruta">Guia-diseno-grafico-EN.pdf</span> y <span class="ruta">Guia-2SMR-EN.pdf</span>.</p>
+</body>
+</html>
